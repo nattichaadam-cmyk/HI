@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Heart</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080711;color:white;font-family:Arial,sans-serif}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#251025 0,#100b19 48%,#05050b 100%)}
+.scene{position:relative;width:100vw;height:100vh;display:grid;place-items:center;isolation:isolate}
+.heart{position:relative;font-size:min(56vw,55vh,420px);line-height:1;color:#ff245f;text-shadow:0 0 16px #ff245f,0 0 45px #ff174a,0 0 90px #e60044;animation:beat 1s ease-in-out infinite;filter:drop-shadow(0 0 24px #ff174a)}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.12)}28%{transform:scale(1)}42%{transform:scale(1.08)}60%{transform:scale(1)}}
+.caption{position:absolute;top:77%;font-size:clamp(18px,4vw,30px);font-weight:bold;letter-spacing:2px;text-shadow:0 0 12px #ff4d88}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}.flake{position:absolute;top:-12px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 8px white}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+</style>
+</head>
+<body><main class="scene"><div class="heart">♥</div><div class="caption">Merry Christmas</div><div class="snow" id="snow"></div></main>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<90;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(5+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*14)+'s';f.style.setProperty('--drift',(Math.random()*100-50)+'px');snow.appendChild(f)}
+</script></body></html>
